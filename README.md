@@ -1,2 +1,9 @@
-# doomsday-desk
-Personal site with a live theme console and a Doomsday theme that plays music.
+# Doomsday Desk
+
+พอร์ตโฟลิโอของวชิรวิทย์ ศรีเมฆ (Kurozen / Vanterion)
+
+- หน้าแรก: เกี่ยวกับ, ทักษะ, งานที่เปิดซอร์ส, ติดต่อ
+- แผง `/config` เปลี่ยนธีมหลักได้ทันที (Doomsday, Signal, Vault) และจำค่าไว้ในเบราว์เซอร์
+- ธีม Doomsday มีฉากหลังขยับ (เถ้า, ถ่าน, ขอบฟ้า, ตึกเงา) และเพลงสามแทร็กที่สังเคราะห์ด้วย Web Audio ไม่ใช้ไฟล์เพลงลิขสิทธิ์
+
+ไฟล์ในรีโปนี้คือชั้นของเว็บ (หน้า, ธีม, เสียง, ฉาก). ตัวรันใช้ TanStack Start ในแอปที่เปิดพรีวิวอยู่.

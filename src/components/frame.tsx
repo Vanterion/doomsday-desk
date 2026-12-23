@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Backdrop } from "@/components/backdrop";
 import { PlayerBar } from "@/components/player";
@@ -6,58 +6,51 @@ import { usePrefs } from "@/lib/prefs";
 
 export function AppFrame({ children }: { children: ReactNode }) {
   const { prefs, ready, t } = usePrefs();
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const admin = path.startsWith("/admin");
 
   useEffect(() => {
-    if (!ready) return;
     const root = document.documentElement;
+    root.dataset.admin = admin ? "on" : "off";
+    if (!ready || admin) return;
     root.dataset.theme = prefs.theme;
     root.dataset.accent = prefs.accent;
     root.dataset.ash = prefs.ash ? "on" : "off";
     root.lang = prefs.lang;
-  }, [prefs.theme, prefs.accent, prefs.ash, prefs.lang, ready]);
+  }, [prefs.theme, prefs.accent, prefs.ash, prefs.lang, ready, admin]);
 
-  const ticker = [...t.ticker, ...t.ticker];
+  if (admin) return <>{children}</>;
 
   return (
     <>
       <Backdrop />
       <div className="page-pad relative z-10">
-        <a href="#content" className="btn sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3">
+        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3">
           {t.skip}
         </a>
-        <header className="sticky top-0 z-30 border-b border-line bg-bg">
+        <header className="mast">
           <div className="hazard" />
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-            <Link to="/" className="font-display text-sm tracking-widest text-fg">
+          <div className="mast-row">
+            <Link to="/" className="mast-mark">
               {t.station}
             </Link>
-            <nav className="flex flex-wrap items-center gap-1">
-              <Link className="btn" to="/" hash="work">
+            <nav className="mast-nav">
+              <Link to="/" hash="work">
                 {t.navWork}
               </Link>
-              <Link className="btn" to="/" hash="about">
+              <Link to="/" hash="about">
                 {t.navAbout}
               </Link>
-              <Link className="btn" to="/" hash="contact">
+              <Link to="/" hash="contact">
                 {t.navContact}
               </Link>
-              <Link to="/config" className="btn btn-solid">
-                {t.navConfig}
-              </Link>
+              <Link to="/config">{t.navConfig}</Link>
+              <Link to="/admin">แอดมิน</Link>
             </nav>
           </div>
         </header>
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker-track">
-            {ticker.map((item, index) => (
-              <span className="ticker-item" key={`${item}-${index}`}>
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
         <main id="content">{children}</main>
-        <footer className="mx-auto flex max-w-6xl items-center justify-between px-4 py-8 text-sm text-muted">
+        <footer className="mx-auto flex max-w-6xl items-center justify-between px-5 py-8 text-sm text-muted">
           <span>{t.footer}</span>
           <span className="inline-flex items-center gap-2">
             <span className="live-dot" />

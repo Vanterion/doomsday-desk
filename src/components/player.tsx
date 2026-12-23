@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { TRACK_IDS, getBins, getSnap, play, setVolume, stop, subscribe } from "@/lib/engine";
 import { usePrefs } from "@/lib/prefs";
 
@@ -70,15 +69,15 @@ export function PlayerBar() {
   return (
     <div className="dock fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg">
       <div className="mx-auto grid max-w-6xl items-center gap-3 px-4 py-3 sm:grid-cols-[auto_1fr_9rem]">
-        <div className="flex items-center gap-2">
-          <button type="button" className="btn btn-solid icon-btn" onClick={toggle} aria-label={snap.playing ? t.stop : t.play}>
-            {snap.playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+        <div className="flex items-center gap-4">
+          <button type="button" className="word-btn play-word" onClick={toggle}>
+            {snap.playing ? t.stop : t.play}
           </button>
-          <button type="button" className="btn icon-btn" onClick={() => cycle(-1)} aria-label={t.prev}>
-            <SkipBack className="size-4" />
+          <button type="button" className="word-btn" onClick={() => cycle(-1)}>
+            {t.prev}
           </button>
-          <button type="button" className="btn icon-btn" onClick={() => cycle(1)} aria-label={t.next}>
-            <SkipForward className="size-4" />
+          <button type="button" className="word-btn" onClick={() => cycle(1)}>
+            {t.next}
           </button>
         </div>
         <div className="min-w-0">
